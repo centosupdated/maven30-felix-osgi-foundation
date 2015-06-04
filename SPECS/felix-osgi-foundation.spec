@@ -11,7 +11,7 @@
 
 Name:    %{?scl_prefix}%{pkg_name}
 Version: 1.2.0
-Release: 16.6%{?dist}
+Release: 16.9%{?dist}
 Summary: Felix OSGi Foundation EE Bundle
 
 License: ASL 2.0
@@ -20,8 +20,8 @@ Source0: http://www.apache.org/dist/felix/%{bundle}-%{version}-project.tar.gz
 
 BuildArch: noarch
 
-BuildRequires: %{?scl_prefix}javapackages-tools
-BuildRequires: %{?scl_prefix}maven-local
+BuildRequires: %{?scl_prefix_java_common}javapackages-tools
+BuildRequires: %{?scl_prefix_java_common}maven-local
 BuildRequires: %{?scl_prefix}maven-resources-plugin
 BuildRequires: %{?scl_prefix}maven-plugin-bundle
 BuildRequires: %{?scl_prefix}felix-parent
@@ -57,12 +57,22 @@ set -e -x
 
 %files -f .mfiles
 %doc LICENSE NOTICE
+%dir %{_mavenpomdir}/felix
 %dir %{felixdir}
 
 %files javadoc -f .mfiles-javadoc
 %doc LICENSE NOTICE
 
 %changelog
+* Thu Jan 15 2015 Mikolaj Izdebski <mizdebsk@redhat.com> - 1.2.0-16.9
+- Add directory ownership on %%{_mavenpomdir} subdir
+
+* Tue Jan 13 2015 Michael Simacek <msimacek@redhat.com> - 1.2.0-16.8
+- Mass rebuild 2015-01-13
+
+* Tue Jan 06 2015 Michael Simacek <msimacek@redhat.com> - 1.2.0-16.7
+- Mass rebuild 2015-01-06
+
 * Mon May 26 2014 Mikolaj Izdebski <mizdebsk@redhat.com> - 1.2.0-16.6
 - Mass rebuild 2014-05-26
 
